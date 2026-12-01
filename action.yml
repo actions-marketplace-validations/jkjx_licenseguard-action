@@ -1,0 +1,58 @@
+name: "LicenseGuard — OSS License & SBOM Check"
+author: "Inoetic Pte. Ltd."
+description: "Deterministic SPDX copyleft license checker (GPL/AGPL/SSPL) & CycloneDX 1.5 / SPDX 2.3 SBOM generator for lockfiles."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  working-directory:
+    description: "Directory to scan for supported manifests and lockfiles."
+    required: false
+    default: "."
+  denied-licenses:
+    description: "Comma- or newline-separated SPDX license IDs or wildcards to deny (defaults to commercial_strict copyleft set)."
+    required: false
+    default: "GPL-*,AGPL-*,SSPL-1.0,EUPL-*,BUSL-1.1,CPAL-1.0,OSL-3.0,Elastic-2.0,LGPL-*,MPL-2.0,EPL-1.0,EPL-2.0,CDDL-1.0,CDDL-1.1,UNLICENSED"
+  warn-licenses:
+    description: "Comma- or newline-separated SPDX license IDs or wildcards to emit as warnings."
+    required: false
+    default: "UNKNOWN,CC-BY-SA-4.0"
+  deny-packages:
+    description: "Comma- or newline-separated package names to block (supports optional ecosystem:name and name@version)."
+    required: false
+    default: ""
+  fail-on-violation:
+    description: "Fail the workflow step when denied licenses, denied packages, or incomplete lockfile coverage occur."
+    required: false
+    default: "true"
+  sbom-format:
+    description: "SBOM format to generate: cyclonedx, spdx, both, or none."
+    required: false
+    default: "cyclonedx"
+  sbom-output-dir:
+    description: "Directory where generated CycloneDX 1.5 and/or SPDX 2.3 JSON SBOM files are written."
+    required: false
+    default: "licenseguard-sbom"
+  max-lockfile-bytes:
+    description: "Maximum lockfile byte size before flagging incomplete coverage and skipping parse (default: 2097152 / 2 MiB)."
+    required: false
+    default: "2097152"
+
+outputs:
+  status:
+    description: "Overall compliance check status: pass or fail."
+  total-dependencies:
+    description: "Total number of dependencies scanned across manifests and lockfiles."
+  denied-count:
+    description: "Number of denied license or denied package violations detected."
+  warn-count:
+    description: "Number of license warnings requiring review."
+  sbom-cyclonedx-path:
+    description: "Path to the generated CycloneDX 1.5 JSON SBOM file (empty if not generated)."
+  sbom-spdx-path:
+    description: "Path to the generated SPDX 2.3 JSON SBOM file (empty if not generated)."
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

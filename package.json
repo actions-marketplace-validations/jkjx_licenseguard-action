@@ -1,0 +1,39 @@
+{
+  "name": "licenseguard-action",
+  "version": "1.0.0",
+  "description": "Deterministic OSS license compliance checker (SPDX 2.3) and CycloneDX 1.5 / SPDX 2.3 SBOM generator GitHub Action.",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist/index.js --legal-comments=none",
+    "test": "rm -rf .test-dist && tsc -p tsconfig.test.json && node --test .test-dist/tests/*.test.js",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": [
+    "github-action",
+    "license",
+    "spdx",
+    "sbom",
+    "cyclonedx",
+    "copyleft",
+    "gpl",
+    "agpl",
+    "compliance",
+    "lockfile"
+  ],
+  "author": "Inoetic Pte. Ltd. <hello@inoetic.com>",
+  "license": "MIT",
+  "homepage": "https://licenseguard.inoetic.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jkjx/licenseguard-action.git"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2"
+  }
+}
