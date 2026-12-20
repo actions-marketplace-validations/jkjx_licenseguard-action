@@ -1,6 +1,6 @@
 # LicenseGuard — OSS License & SBOM Check
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-v1.0.0-brightgreen?logo=github)](https://github.com/marketplace/actions/licenseguard-oss-license-sbom-check)
 
 **Deterministic SPDX 2.3 copyleft license blocker (`GPL`, `AGPL`, `SSPL`, `LGPL`, `EUPL`) and CycloneDX 1.5 / SPDX 2.3 SBOM generator for GitHub Actions.**
 
@@ -20,7 +20,7 @@ Built by [Inoetic Pte. Ltd.](https://inoetic.com/trust/) · Runs 100% locally in
 
 ## Quickstart
 
-Add `.github/workflows/licenseguard.yml` to any repository:
+Install directly from the **[GitHub Actions Marketplace](https://github.com/marketplace/actions/licenseguard-oss-license-sbom-check)** or add `.github/workflows/licenseguard.yml` to any repository:
 
 ```yaml
 name: License & SBOM Check
