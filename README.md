@@ -1,6 +1,6 @@
 # LicenseGuard — OSS License & SBOM Check
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-v1.0.0-brightgreen?logo=github)](https://github.com/marketplace/actions/licenseguard-oss-license-sbom-check)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-v1.1.0-brightgreen?logo=github)](https://github.com/marketplace/actions/licenseguard-oss-license-sbom-check)
 
 **Deterministic SPDX 2.3 copyleft license blocker (`GPL`, `AGPL`, `SSPL`, `LGPL`, `EUPL`) and CycloneDX 1.5 / SPDX 2.3 SBOM generator for GitHub Actions.**
 

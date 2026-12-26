@@ -107,6 +107,17 @@ describe('sbomExporter — CycloneDX 1.5 & SPDX 2.3 JSON generation', () => {
     assert.equal(bom.version, 1);
     assert.equal(bom.metadata.timestamp, '2026-12-01T10:20:30Z');
     assert.equal(bom.metadata.tools.components[0]?.author, 'Inoetic Pte. Ltd.');
+    assert.equal(bom.metadata.tools.components[0]?.version, '1.1.0');
+    assert.deepEqual(bom.metadata.tools.components[0]?.externalReferences, [
+      {
+        type: 'distribution',
+        url: 'https://github.com/marketplace/actions/licenseguard-oss-license-sbom-check'
+      },
+      {
+        type: 'website',
+        url: 'https://licenseguard.inoetic.com'
+      }
+    ]);
     assert.equal(bom.metadata.component.name, 'acme/platform');
     assert.equal(bom.metadata.component.version, '3.0.0');
     assert.deepEqual(bom.metadata.component.licenses, [{ expression: 'MIT' }]);

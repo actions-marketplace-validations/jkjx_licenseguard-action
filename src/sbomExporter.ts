@@ -38,6 +38,11 @@ export interface CycloneDxComponent {
   properties?: CycloneDxProperty[];
 }
 
+export interface CycloneDxExternalReference {
+  type: 'website' | 'distribution' | 'vcs' | 'documentation';
+  url: string;
+}
+
 export interface CycloneDxBom {
   bomFormat: 'CycloneDX';
   specVersion: '1.5';
@@ -51,6 +56,7 @@ export interface CycloneDxBom {
         author: string;
         name: string;
         version: string;
+        externalReferences?: CycloneDxExternalReference[];
       }>;
     };
     component: {
@@ -277,7 +283,7 @@ function sortComponents(components: readonly SbomComponentInput[]): SbomComponen
 export function buildCycloneDxSbom(options: SbomBuildOptions): CycloneDxBom {
   const uuid = options.serialUuid ?? crypto.randomUUID();
   const timestamp = normalizeSbomTimestamp(options.generatedAt);
-  const toolVersion = options.toolVersion ?? '1.0.0';
+  const toolVersion = options.toolVersion ?? '1.1.0';
   const subjectName = options.repository ?? options.organization;
   const rootVersion = options.rootVersion ?? '1.0.0';
   const rootBomRef = `urn:licenseguard:${sanitizeSpdxIdSegment(subjectName)}`;
@@ -347,7 +353,17 @@ export function buildCycloneDxSbom(options: SbomBuildOptions): CycloneDxBom {
             type: 'application',
             author: 'Inoetic Pte. Ltd.',
             name: 'LicenseGuard Action',
-            version: toolVersion
+            version: toolVersion,
+            externalReferences: [
+              {
+                type: 'distribution',
+                url: 'https://github.com/marketplace/actions/licenseguard-oss-license-sbom-check'
+              },
+              {
+                type: 'website',
+                url: 'https://licenseguard.inoetic.com'
+              }
+            ]
           }
         ]
       },
@@ -376,7 +392,7 @@ export function buildCycloneDxSbom(options: SbomBuildOptions): CycloneDxBom {
 export function buildSpdxSbom(options: SbomBuildOptions): SpdxDocument {
   const uuid = options.serialUuid ?? crypto.randomUUID();
   const created = normalizeSbomTimestamp(options.generatedAt);
-  const toolVersion = options.toolVersion ?? '1.0.0';
+  const toolVersion = options.toolVersion ?? '1.1.0';
   const subjectName = options.repository ?? options.organization;
   const rootVersion = options.rootVersion ?? '1.0.0';
   const rootSpdxLicense = toSpdxLicenseField(options.rootLicense);
