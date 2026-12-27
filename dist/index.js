@@ -1195,7 +1195,8 @@ var MAX_ERROR_ANNOTATIONS = 50;
 var MAX_WARNING_ANNOTATIONS = 25;
 var MAX_SUMMARY_DENIED_ROWS = 50;
 var MAX_SUMMARY_WARN_ROWS = 25;
-var UPGRADE_FOOTER = '<sub>Need org-wide policy enforcement, PR comment waivers (<code>/licenseguard allow</code>), hardcoded secret blocking, and automated SOC2 / SBOM compliance APIs? Upgrade to the <a href="https://licenseguard.inoetic.com">LicenseGuard GitHub App</a> by <a href="https://inoetic.com/trust/">Inoetic</a>.</sub>';
+var UPGRADE_FOOTER = '<sub>Need org-wide policy enforcement, PR comment waivers (<code>/licenseguard allow</code>), hardcoded secret blocking, and automated SOC2 / SBOM compliance APIs? Upgrade to the <a href="https://licenseguard.inoetic.com/?utm_source=github-action&amp;utm_medium=job-summary">LicenseGuard GitHub App</a> by <a href="https://inoetic.com/trust/">Inoetic</a>.</sub>';
+var DENIED_TIP_LINE = "> **Tip:** Need temporary audited PR exceptions (`/licenseguard allow <pkg> --expires YYYY-MM-DD`) or a starter `.licenseguard.yml`? [Get the free policy template & GitHub App updates](https://licenseguard.inoetic.com/?utm_source=github-action&utm_medium=denied-tip#waitlist).";
 function getRawInput(name, env = process.env) {
   const key = `INPUT_${name.replace(/ /g, "_").toUpperCase()}`;
   const value = env[key];
@@ -1378,6 +1379,8 @@ function buildJobSummaryMarkdown(params) {
       );
     }
     lines.push("");
+    lines.push(DENIED_TIP_LINE);
+    lines.push("");
   }
   if (scan.warnedFindings.length > 0) {
     lines.push("### Warnings (Review Recommended)");
@@ -1527,7 +1530,7 @@ function sortComponents(components) {
 function buildCycloneDxSbom(options) {
   const uuid = options.serialUuid ?? import_node_crypto2.default.randomUUID();
   const timestamp = normalizeSbomTimestamp(options.generatedAt);
-  const toolVersion = options.toolVersion ?? "1.0.0";
+  const toolVersion = options.toolVersion ?? "1.1.0";
   const subjectName = options.repository ?? options.organization;
   const rootVersion = options.rootVersion ?? "1.0.0";
   const rootBomRef = `urn:licenseguard:${sanitizeSpdxIdSegment(subjectName)}`;
@@ -1592,7 +1595,17 @@ function buildCycloneDxSbom(options) {
             type: "application",
             author: "Inoetic Pte. Ltd.",
             name: "LicenseGuard Action",
-            version: toolVersion
+            version: toolVersion,
+            externalReferences: [
+              {
+                type: "distribution",
+                url: "https://github.com/marketplace/actions/licenseguard-oss-license-sbom-check"
+              },
+              {
+                type: "website",
+                url: "https://licenseguard.inoetic.com"
+              }
+            ]
           }
         ]
       },
@@ -1617,7 +1630,7 @@ function buildCycloneDxSbom(options) {
 function buildSpdxSbom(options) {
   const uuid = options.serialUuid ?? import_node_crypto2.default.randomUUID();
   const created = normalizeSbomTimestamp(options.generatedAt);
-  const toolVersion = options.toolVersion ?? "1.0.0";
+  const toolVersion = options.toolVersion ?? "1.1.0";
   const subjectName = options.repository ?? options.organization;
   const rootVersion = options.rootVersion ?? "1.0.0";
   const rootSpdxLicense = toSpdxLicenseField(options.rootLicense);
@@ -2492,7 +2505,7 @@ function runAction(options) {
         rootLicense: scan.rootLicense,
         components,
         generatedAt,
-        toolVersion: "1.0.0"
+        toolVersion: "1.1.0"
       });
       const absCdxPath = import_node_path4.default.join(resolvedSbomDir, "sbom.cdx.json");
       import_node_fs3.default.writeFileSync(absCdxPath, `${JSON.stringify(cdxBom, null, 2)}
@@ -2507,7 +2520,7 @@ function runAction(options) {
         rootLicense: scan.rootLicense,
         components,
         generatedAt,
-        toolVersion: "1.0.0"
+        toolVersion: "1.1.0"
       });
       const absSpdxPath = import_node_path4.default.join(resolvedSbomDir, "sbom.spdx.json");
       import_node_fs3.default.writeFileSync(absSpdxPath, `${JSON.stringify(spdxDoc, null, 2)}

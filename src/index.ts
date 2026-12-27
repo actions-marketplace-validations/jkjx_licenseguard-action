@@ -97,7 +97,7 @@ export function runAction(options?: RunActionOptions): RunActionResult {
         rootLicense: scan.rootLicense,
         components,
         generatedAt,
-        toolVersion: '1.0.0'
+        toolVersion: '1.1.0'
       });
       const absCdxPath = path.join(resolvedSbomDir, 'sbom.cdx.json');
       fs.writeFileSync(absCdxPath, `${JSON.stringify(cdxBom, null, 2)}\n`, 'utf8');
@@ -112,7 +112,7 @@ export function runAction(options?: RunActionOptions): RunActionResult {
         rootLicense: scan.rootLicense,
         components,
         generatedAt,
-        toolVersion: '1.0.0'
+        toolVersion: '1.1.0'
       });
       const absSpdxPath = path.join(resolvedSbomDir, 'sbom.spdx.json');
       fs.writeFileSync(absSpdxPath, `${JSON.stringify(spdxDoc, null, 2)}\n`, 'utf8');

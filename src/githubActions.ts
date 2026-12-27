@@ -11,7 +11,10 @@ export const MAX_SUMMARY_DENIED_ROWS = 50;
 export const MAX_SUMMARY_WARN_ROWS = 25;
 
 export const UPGRADE_FOOTER =
-  '<sub>Need org-wide policy enforcement, PR comment waivers (<code>/licenseguard allow</code>), hardcoded secret blocking, and automated SOC2 / SBOM compliance APIs? Upgrade to the <a href="https://licenseguard.inoetic.com">LicenseGuard GitHub App</a> by <a href="https://inoetic.com/trust/">Inoetic</a>.</sub>';
+  '<sub>Need org-wide policy enforcement, PR comment waivers (<code>/licenseguard allow</code>), hardcoded secret blocking, and automated SOC2 / SBOM compliance APIs? Upgrade to the <a href="https://licenseguard.inoetic.com/?utm_source=github-action&amp;utm_medium=job-summary">LicenseGuard GitHub App</a> by <a href="https://inoetic.com/trust/">Inoetic</a>.</sub>';
+
+export const DENIED_TIP_LINE =
+  '> **Tip:** Need temporary audited PR exceptions (`/licenseguard allow <pkg> --expires YYYY-MM-DD`) or a starter `.licenseguard.yml`? [Get the free policy template & GitHub App updates](https://licenseguard.inoetic.com/?utm_source=github-action&utm_medium=denied-tip#waitlist).';
 
 export function getRawInput(
   name: string,
@@ -258,6 +261,8 @@ export function buildJobSummaryMarkdown(params: {
         `| _...and ${scan.deniedFindings.length - MAX_SUMMARY_DENIED_ROWS} more denied violations_ | | | | |`
       );
     }
+    lines.push('');
+    lines.push(DENIED_TIP_LINE);
     lines.push('');
   }
 

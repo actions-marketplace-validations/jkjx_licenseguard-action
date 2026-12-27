@@ -140,6 +140,17 @@ describe('E2E — bundled dist/index.js execution with GITHUB_OUTPUT & GITHUB_ST
       assert.equal(cdx.bomFormat, 'CycloneDX');
       assert.equal(cdx.specVersion, '1.5');
       assert.equal(cdx.components.length, 4);
+      assert.equal(cdx.metadata.tools.components[0].version, '1.1.0');
+      assert.deepEqual(cdx.metadata.tools.components[0].externalReferences, [
+        {
+          type: 'distribution',
+          url: 'https://github.com/marketplace/actions/licenseguard-oss-license-sbom-check'
+        },
+        {
+          type: 'website',
+          url: 'https://licenseguard.inoetic.com'
+        }
+      ]);
 
       // Validate SPDX 2.3 file on disk
       const spdxPath = path.join(fixtureDir, res.outputs['sbom-spdx-path']!);
@@ -152,8 +163,12 @@ describe('E2E — bundled dist/index.js execution with GITHUB_OUTPUT & GITHUB_ST
       // Validate Job Summary Markdown
       assert.match(res.summary, /PASSED/);
       assert.match(res.summary, /SBOM Inventory Lockfiles/);
-      assert.match(res.summary, /https:\/\/licenseguard\.inoetic\.com/);
+      assert.match(
+        res.summary,
+        /https:\/\/licenseguard\.inoetic\.com\/\?utm_source=github-action&amp;utm_medium=job-summary/
+      );
       assert.match(res.summary, /\/licenseguard allow/);
+      assert.doesNotMatch(res.summary, /utm_medium=denied-tip/);
     } finally {
       fs.rmSync(fixtureDir, { recursive: true, force: true });
     }
@@ -206,6 +221,10 @@ describe('E2E — bundled dist/index.js execution with GITHUB_OUTPUT & GITHUB_ST
       assert.match(failRes.summary, /FAILED/);
       assert.match(failRes.summary, /hidden-agpl@1\.2\.0/);
       assert.match(failRes.summary, /pymupdf@1\.24\.10/);
+      assert.match(
+        failRes.summary,
+        /https:\/\/licenseguard\.inoetic\.com\/\?utm_source=github-action&utm_medium=denied-tip#waitlist/
+      );
 
       // 2. fail-on-violation: false -> exits 0 in audit/report-only mode
       const auditRes = runBundledAction({
